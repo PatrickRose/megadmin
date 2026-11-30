@@ -120,7 +120,7 @@ gem 'matrix'
 
 gem 'json', '~> 3.1'
 
-gem 'rubocop', '~> 1.92'
+gem 'rubocop', '~> 1.93'
 gem 'rubocop-capybara'
 gem 'rubocop-factory_bot'
 gem 'rubocop-haml'
