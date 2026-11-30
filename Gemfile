@@ -118,7 +118,7 @@ gem 'prawn-table'
 # fails to load Prawn (dev bundles resolve it ambiently and hide this).
 gem 'matrix'
 
-gem 'json', '~> 3.1'
+gem 'json', '~> 3.2'
 
 gem 'rubocop', '~> 1.93'
 gem 'rubocop-capybara'
