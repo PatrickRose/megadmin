@@ -1,21 +1,44 @@
 version: 2
+
+# Every merged update triggers a production deploy, and every deploy pushes a
+# new image to the container registry. Daily, ungrouped updates meant 40-70
+# deploys a month, so updates are batched weekly: minor and patch bumps arrive
+# as one grouped PR per ecosystem, while major bumps still get their own PR so
+# breaking changes stay isolated. Security updates are not affected by this
+# schedule or grouping and are still raised individually as soon as possible.
 updates:
   - package-ecosystem: bundler
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+    groups:
+      bundler-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+    groups:
+      github-actions-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+    groups:
+      docker-minor-and-patch:
+        update-types: [minor, patch]

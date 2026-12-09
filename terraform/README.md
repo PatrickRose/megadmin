@@ -159,8 +159,10 @@ the quota to `-1` for unlimited.
 ### Registry image pruning
 
 Basic-tier ACR has no retention policy, so the deploy workflow prunes old
-`<timestamp>-<sha>` release tags (older than 30 days) and untagged manifests
-after each healthy deploy, keeping storage within the included 10 GB.
+`<timestamp>-<sha>` release tags (older than 7 days, always keeping the 5 newest
+for rollback) and untagged manifests after each healthy deploy, keeping storage
+within the included 10 GB. Without this, every deploy's image was kept forever:
+registry storage grew from £0.40/mo in March 2026 to £19.19/mo by November.
 
 ### Further lever: drop the VNet (~£16/mo)
 
