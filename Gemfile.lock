@@ -430,7 +430,7 @@ GEM
     sanitize (7.0.3)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
-    sanitize_email (2.0.18)
+    sanitize_email (2.0.19)
       mail (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
     securerandom (0.4.1)
