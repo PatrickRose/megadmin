@@ -6,7 +6,7 @@
     "@popperjs/core": "^2.11.6",
     "@rails/actiontext": "^8.1.401",
     "@rails/ujs": "^7.1.600",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@types/webpack": "^5.28.5",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
