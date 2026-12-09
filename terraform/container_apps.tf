@@ -16,6 +16,23 @@ resource "azurerm_container_app_environment" "main" {
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
   infrastructure_subnet_id   = azurerm_subnet.container_apps.id
 
+  # The live environment was converted to a workload-profiles environment
+  # outside Terraform. These three settings describe it as it actually exists.
+  # Leaving them out makes Terraform plan to destroy and recreate the
+  # environment (infrastructure_resource_group_name forces replacement), which
+  # would also drop the custom domains and the Cloudflare origin certificate
+  # that live on it.
+  infrastructure_resource_group_name = "ME_cae-${var.project_name}-${var.environment}_${azurerm_resource_group.main.name}_${var.location}"
+
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
+
+  identity {
+    type = "SystemAssigned"
+  }
+
   tags = var.tags
 }
 
@@ -61,6 +78,7 @@ resource "azurerm_container_app" "web" {
   container_app_environment_id = azurerm_container_app_environment.main.id
   resource_group_name          = azurerm_resource_group.main.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
 
   identity {
     type         = "UserAssigned"
@@ -158,6 +176,7 @@ resource "azurerm_container_app" "worker" {
   container_app_environment_id = azurerm_container_app_environment.main.id
   resource_group_name          = azurerm_resource_group.main.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
 
   identity {
     type         = "UserAssigned"
@@ -248,6 +267,7 @@ resource "azurerm_container_app_job" "migrate" {
   location                     = azurerm_resource_group.main.location
   replica_timeout_in_seconds   = 600
   replica_retry_limit          = 1
+  workload_profile_name        = "Consumption"
 
   identity {
     type         = "UserAssigned"

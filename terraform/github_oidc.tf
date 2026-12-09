@@ -14,7 +14,9 @@ resource "azuread_application_federated_identity_credential" "github_actions" {
   description    = "GitHub Actions OIDC for ${var.github_repository}"
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${var.github_repository}:ref:refs/heads/main"
+  # The deploy job runs in the "production" GitHub environment, so its OIDC
+  # token's subject is environment-scoped, not branch-scoped.
+  subject = "repo:${var.github_repository}:environment:production"
 }
 
 resource "azurerm_role_assignment" "github_actions_contributor" {
