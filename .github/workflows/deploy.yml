@@ -181,12 +181,16 @@ jobs:
         # manifests. --keep 5 always retains the 5 newest release tags, so there
         # are rollback targets even after a quiet week. The :latest and :cache tags are
         # rewritten on every deploy, so they're always fresh and never match the
-        # date-prefixed filter. Runs as an ACR Task (supported on Basic) using the
-        # already-authenticated Azure session; never fails the deploy.
+        # date-prefixed filter. The second filter matches the bare <sha> tags used
+        # before July 2026; nothing creates those any more, so once they're gone
+        # it matches nothing. --timeout raises the ACR Task limit from its 600s
+        # default, which a large backlog can exceed. Runs as an ACR Task
+        # (supported on Basic) using the already-authenticated Azure session;
+        # never fails the deploy.
         continue-on-error: true
         run: |
-          az acr run --registry ${{ env.ACR_NAME }} \
-            --cmd "acr purge --filter '${{ env.IMAGE_NAME }}:[0-9]{8}-.*' --ago 7d --keep 5 --untagged" \
+          az acr run --registry ${{ env.ACR_NAME }} --timeout 3600 \
+            --cmd "acr purge --filter '${{ env.IMAGE_NAME }}:[0-9]{8}-.*' --filter '${{ env.IMAGE_NAME }}:^[0-9a-f]{40}$' --ago 7d --keep 5 --untagged" \
             /dev/null
 
       - name: Create Sentry release
