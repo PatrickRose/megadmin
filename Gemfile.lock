@@ -164,7 +164,7 @@ GEM
       activesupport (>= 5.0)
       request_store (>= 1.0)
       ruby2_keywords
-    drb (2.2.3)
+    drb (2.3.0)
     erb (6.0.7)
     erubi (1.13.1)
     factory_bot (6.5.6)
@@ -199,7 +199,7 @@ GEM
     hashery (2.1.2)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    image_processing (2.3.0)
+    image_processing (2.3.1)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -294,7 +294,7 @@ GEM
     prettyprint (0.2.1)
     prism (1.9.0)
     public_suffix (7.1.0)
-    puma (8.1.4)
+    puma (8.2.0)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
@@ -427,14 +427,14 @@ GEM
       logger
     ruby2_keywords (0.0.5)
     rubyzip (3.7.1)
-    sanitize (7.0.3)
+    sanitize (7.0.4)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
     sanitize_email (2.0.19)
       mail (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
     securerandom (0.4.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -539,7 +539,7 @@ DEPENDENCIES
   pg (~> 1.7)
   prawn
   prawn-table
-  puma (~> 8.1)
+  puma (~> 8.2)
   rails (~> 8.1.4)
   rspec-rails
   rubocop (~> 1.93)
